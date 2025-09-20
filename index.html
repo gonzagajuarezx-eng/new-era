@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>New Era — Música</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + ReactDOM + Babel (for JSX in-browser; suitable for demo / editing) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- App (JSX) -->
+  <script type="text/babel">
+    const artists = [
+      {
+        name: 'The Weeknd',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/5/55/The_Weeknd_at_the_2016_MTV_Video_Music_Awards_2.jpg',
+        spotify: 'https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ',
+        embed: 'https://open.spotify.com/embed/artist/1Xyo4u8uXC1ZmMpatF05PJ',
+        songs: ['Blinding Lights', 'Save Your Tears', 'Starboy', 'The Hills', 'Can\'t Feel My Face'],
+        desc: 'Cantante y productor canadiense conocido por su mezcla de pop, R&B y synth-pop. Su sonido suele ser nocturno, emocional y cinematográfico.'
+      },
+      {
+        name: 'Adele',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Adele_2016.jpg',
+        spotify: 'https://open.spotify.com/artist/4dpARuHxo51G3z768sgnrY',
+        embed: 'https://open.spotify.com/embed/artist/4dpARuHxo51G3z768sgnrY',
+        songs: ['Hello', 'Someone Like You', 'Rolling in the Deep', 'Set Fire to the Rain', 'Easy on Me'],
+        desc: 'Cantautora británica famosa por su voz potente y baladas emotivas que conectan con temas de amor y desamor.'
+      },
+      {
+        name: 'Chase Atlantic',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/3/31/Chase_Atlantic_2018.jpg',
+        spotify: 'https://open.spotify.com/artist/6VxCmtR7S3yz4vnzsJqhSV',
+        embed: 'https://open.spotify.com/embed/artist/6VxCmtR7S3yz4vnzsJqhSV',
+        songs: ['Friends', 'Into It', 'Heaven & Back', 'Swim', 'Like That'],
+        desc: 'Banda pop/alt-R&B australiana conocida por su mezcla de pop alternativo, electrónica y R&B oscuro.'
+      },
+      {
+        name: 'Ariana Grande',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Ariana_Grande_2019.jpg',
+        spotify: 'https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR',
+        embed: 'https://open.spotify.com/embed/artist/66CXWjxzNUsdJxJ2JdwvnR',
+        songs: ['thank u, next', '7 rings', 'positions', 'no tears left to cry', 'into you'],
+        desc: 'Superestrella pop con rango vocal extenso; combina R&B contemporáneo con producciones pop pegajosas.'
+      },
+      {
+        name: 'Taylor Swift',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Taylor_Swift_2019.jpg',
+        spotify: 'https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02',
+        embed: 'https://open.spotify.com/embed/artist/06HL4z0CvFAxyc27GXpf02',
+        songs: ['Love Story', 'Blank Space', 'Shake It Off', 'Anti-Hero', 'cardigan'],
+        desc: 'Cantautora que ha transitado del country al pop y al indie, con letras narrativas y personales.'
+      },
+      {
+        name: 'Dua Lipa',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/Dua_Lipa_2018.jpg',
+        spotify: 'https://open.spotify.com/artist/6M2wZ9GZgrQXHCFfjv46we',
+        embed: 'https://open.spotify.com/embed/artist/6M2wZ9GZgrQXHCFfjv46we',
+        songs: ['Don\'t Start Now', 'Levitating', 'New Rules', 'One Kiss', 'Physical'],
+        desc: 'Artista pop/dance con énfasis en grooves bailable y producción moderna inspirada en el pop ochentero.'
+      },
+      {
+        name: 'Bruno Mars',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Bruno_Mars_24K_Magic_World_Tour_in_Macau.jpg',
+        spotify: 'https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C',
+        embed: 'https://open.spotify.com/embed/artist/0du5cEVh5yTK9QJze8zA0C',
+        songs: ['Uptown Funk', 'Just the Way You Are', 'Grenade', 'Locked Out of Heaven', '24K Magic'],
+        desc: 'Multiinstrumentista y showman cuyo pop incorpora funk, soul y R&B con gran sentido del espectáculo.'
+      },
+      {
+        name: 'Ed Sheeran',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Ed_Sheeran-6886_%28cropped%29.jpg',
+        spotify: 'https://open.spotify.com/artist/6eUKZXaKkcviH0Ku9w2n3V',
+        embed: 'https://open.spotify.com/embed/artist/6eUKZXaKkcviH0Ku9w2n3V',
+        songs: ['Shape of You', 'Perfect', 'Thinking Out Loud', 'Photograph', 'Bad Habits'],
+        desc: 'Cantautor británico que mezcla baladas, pop folk y ritmos urbanos con letras íntimas y directas.'
+      },
+      {
+        name: 'Billie Eilish',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/9/92/Billie_Eilish_at_Pukkelpop_Festival_-_18_AUGUST_2019_%2848530298216%29.jpg',
+        spotify: 'https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH',
+        embed: 'https://open.spotify.com/embed/artist/6qqNVTkY8uBg9cP3Jd7DAH',
+        songs: ['bad guy', 'when the party\'s over', 'everything i wanted', 'bury a friend', 'Happier Than Ever'],
+        desc: 'Artista que revolucionó el pop alternativo con atmósferas oscuras, producción minimalista y letras introspectivas.'
+      },
+      {
+        name: 'Harry Styles',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/0/0a/Harry_Styles_in_2022.jpg',
+        spotify: 'https://open.spotify.com/artist/6KImCVD70vtIoJWnq6nGn3',
+        embed: 'https://open.spotify.com/embed/artist/6KImCVD70vtIoJWnq6nGn3',
+        songs: ['Watermelon Sugar', 'As It Was', 'Sign of the Times', 'Adore You', 'Kiwi'],
+        desc: 'Ex- miembro de una boyband que evolucionó a un pop rock moderno con influencias vintage y estéticas de moda.'
+      },
+      {
+        name: 'Shawn Mendes',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/5/5f/Shawn_Mendes_2018.jpg',
+        spotify: 'https://open.spotify.com/artist/7n2wHs1TKAczGzO7Dd2rGr',
+        embed: 'https://open.spotify.com/embed/artist/7n2wHs1TKAczGzO7Dd2rGr',
+        songs: ['Stitches', 'In My Blood', 'Se\u00f1orita', 'Treat You Better', 'Wonder'],
+        desc: 'Cantautor pop con melodías pegajosas y baladas que exploran el amor joven y la vulnerabilidad.'
+      },
+      {
+        name: 'Camila Cabello',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/2/28/Camila_Cabello_Vogue_2019.jpg',
+        spotify: 'https://open.spotify.com/artist/4nDoRrQiYLoBzwC5BhVJzF',
+        embed: 'https://open.spotify.com/embed/artist/4nDoRrQiYLoBzwC5BhVJzF',
+        songs: ['Havana', 'Never Be the Same', 'Se\u00f1orita', 'My Oh My', 'Liar'],
+        desc: 'Artista pop con raíces latinas que mezcla ritmos tropicales con pop contemporáneo.'
+      },
+      {
+        name: 'Selena Gomez',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Selena_Gomez_2019.jpg',
+        spotify: 'https://open.spotify.com/artist/0C8ZW7ezQVs4URX5aX7Kqx',
+        embed: 'https://open.spotify.com/embed/artist/0C8ZW7ezQVs4URX5aX7Kqx',
+        songs: ['Lose You to Love Me', 'Come & Get It', 'Rare', 'Same Old Love', 'Love You Like a Love Song'],
+        desc: 'Cantante y actriz que ha evolucionado hacia un pop más maduro y electrónico, con letras personales.'
+      },
+      {
+        name: 'Justin Bieber',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Justin_Bieber_in_2015.jpg',
+        spotify: 'https://open.spotify.com/artist/1uNFoZAHBGtllmzznpCI3s',
+        embed: 'https://open.spotify.com/embed/artist/1uNFoZAHBGtllmzznpCI3s',
+        songs: ['Sorry', 'Love Yourself', 'Peaches', 'What Do You Mean?', 'Baby'],
+        desc: 'Artista pop/R&B con gran influencia en la música comercial moderna y múltiples etapas artísticas.'
+      },
+      {
+        name: 'Katy Perry',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Katy_Perry_2019.jpg',
+        spotify: 'https://open.spotify.com/artist/6jJ0s89eD6GaHleKKya26X',
+        embed: 'https://open.spotify.com/embed/artist/6jJ0s89eD6GaHleKKya26X',
+        songs: ['Firework', 'Roar', 'California Gurls', 'Teenage Dream', 'Dark Horse'],
+        desc: 'Pop star conocida por su estética colorida, himnos pop y videoclips extravagantes.'
+      }
+    ];
+
+    function App(){
+      return (
+        <div style={{fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial', background: '#f3f4f6', minHeight: '100vh', color: '#0f172a'}}>
+          <header style={{background:'#fff', boxShadow: '0 1px 3px rgba(0,0,0,0.06)'}}>
+            <div style={{maxWidth:1100, margin:'0 auto', padding:'24px', display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+              <h1 style={{fontSize:28, fontWeight:800}}>New Era</h1>
+              <nav style={{display:'flex', gap:18}}>
+                <a href="#home">Inicio</a>
+                <a href="#artists">Artistas</a>
+                <a href="#recommendations">Recomendados</a>
+                <a href="#contact">Contactos</a>
+              </nav>
+            </div>
+          </header>
+
+          <main style={{maxWidth:1100, margin:'24px auto', padding:'0 16px'}}>
+            <section id="home" style={{textAlign:'center', marginBottom:36}}>
+              <h2 style={{fontSize:34, marginBottom:8}}>Bienvenido a New Era</h2>
+              <p>Tu sitio para descubrir los artistas más destacados del pop actual. Explora biografías, canciones recomendadas y fotos.</p>
+            </section>
+
+            <section id="artists" style={{marginBottom:36}}>
+              <h3 style={{fontSize:20, marginBottom:12}}>Artistas destacados</h3>
+              <div style={{display:'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap:16}}>
+                {artists.map(a => (
+                  <article key={a.name} style={{background:'#fff', borderRadius:12, padding:16, boxShadow:'0 4px 14px rgba(2,6,23,0.06)'}}>
+                    <img src={a.img} alt={a.name} style={{width:'100%', height:180, objectFit:'cover', borderRadius:8}}/>
+                    <h4 style={{marginTop:10, marginBottom:6}}>{a.name}</h4>
+                    <p style={{fontSize:13, color:'#475569'}}>{a.desc}</p>
+                    <a href={a.spotify} target="_blank" rel="noopener noreferrer" style={{display:'inline-block', marginTop:8, color:'#1DB954'}}>Perfil en Spotify</a>
+                    <div style={{marginTop:8}}>
+                      <iframe src={a.embed} width="100%" height="80" frameBorder="0" allow="encrypted-media"></iframe>
+                    </div>
+                    <details style={{marginTop:10}}>
+                      <summary style={{cursor:'pointer', color:'#2563eb'}}>Canciones recomendadas</summary>
+                      <ol style={{marginTop:8}}>
+                        {a.songs.map(s => <li key={s} style={{fontSize:13}}>{s}</li>)}
+                      </ol>
+                    </details>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section id="recommendations" style={{marginBottom:36}}>
+              <h3 style={{fontSize:20, marginBottom:12}}>Recomendaciones de la semana</h3>
+              <p>Encuentra aquí una mezcla curada de éxitos y descubrimientos recientes seleccionados por el equipo de New Era.</p>
+              <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))', gap:16, marginTop:12}}>
+                <div style={{background:'#fff', padding:12, borderRadius:10, boxShadow:'0 4px 14px rgba(2,6,23,0.06)'}}>
+                  <h4>Pop Fresh</h4>
+                  <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4UtSsGT1Sbe" width="100%" height="380" frameBorder="0" allow="encrypted-media"></iframe>
+                </div>
+                <div style={{background:'#fff', padding:12, borderRadius:10, boxShadow:'0 4px 14px rgba(2,6,23,0.06)'}}>
+                  <h4>Éxitos del Momento</h4>
+                  <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M" width="100%" height="380" frameBorder="0" allow="encrypted-media"></iframe>
+                </div>
+                <div style={{background:'#fff', padding:12, borderRadius:10, boxShadow:'0 4px 14px rgba(2,6,23,0.06)'}}>
+                  <h4>Descubrimientos Pop</h4>
+                  <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DWVRSukIED0e9" width="100%" height="380" frameBorder="0" allow="encrypted-media"></iframe>
+                </div>
+              </div>
+            </section>
+
+            <section id="contact" style={{marginBottom:36}}>
+              <h3 style={{fontSize:20, marginBottom:12}}>Contactos</h3>
+              <div style={{background:'#fff', padding:16, borderRadius:10, maxWidth:680}}>
+                <form style={{display:'grid', gap:10}}>
+                  <label>Nombre<input placeholder="Tu nombre" style={{width:'100%', padding:8}}/></label>
+                  <label>Correo<input placeholder="tu@ejemplo.com" style={{width:'100%', padding:8}}/></label>
+                  <label>Mensaje<textarea rows="4" placeholder="Escribe tu mensaje" style={{width:'100%', padding:8}}/></label>
+                  <button type="button" style={{background:'#2563eb', color:'#fff', padding:'8px 12px', borderRadius:6}}>Enviar</button>
+                </form>
+                <div style={{marginTop:12, fontSize:13, color:'#475569'}}>
+                  <p>Correo: contacto@newera.example</p>
+                  <p>Redes: @NewEraMusic</p>
+                </div>
+              </div>
+            </section>
+
+          </main>
+
+          <footer style={{background:'#fff', padding:18, textAlign:'center', marginTop:20}}>
+            <div style={{maxWidth:1100, margin:'0 auto', color:'#6b7280'}}>© {new Date().getFullYear()} New Era — Sitio no oficial de muestra.</div>
+          </footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>
